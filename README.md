@@ -29,7 +29,6 @@ No internet, no SIM, no account.
 
 <img src="docs/screenshots/iphone/01-calls.png" width="180" alt="Calls: people nearby" />
 <img src="docs/screenshots/iphone/02-live.png" width="180" alt="Live nearby" />
-<img src="docs/screenshots/iphone/03-golive.png" width="180" alt="Go live: video, or audio only" />
 <img src="docs/screenshots/iphone/04-settings.png" width="180" alt="Settings" />
 
 <br/>
@@ -50,9 +49,9 @@ No internet, no SIM, no account.
 - Hold Mute to talk, like a walkie-talkie
 
 **Livestream**
-- Go live and share your camera with everyone around you
-- Audio only, like a local radio that keeps playing with the screen off
-- Watch streams from people nearby
+- Watch livestreams from people nearby
+- Listen to audio-only streams, like a local radio, with the screen off
+- Going live from an iPhone or Mac comes in a later update
 
 </td>
 <td width="50%" valign="top">
@@ -83,7 +82,8 @@ livestream or call hops from device to device, so the more people around you use
   <img src="docs/brand/mesh-how-it-works.png" width="800" alt="Four phones in a row about 20 metres apart. The first is live; each phone passes the stream to the next, so the reach is about 60 metres and grows with every phone." />
 </p>
 
-- **Livestreams** pass from device to device: anyone watching can also pass it on (experimental on iPhone and Mac).
+- **Livestreams** pass from device to device: an Android phone that is watching can also pass it on. iPhones and
+  Macs watch; passing streams on comes in a later update.
 - **Calls** go straight to the other device, or through devices in between when they are out of range (experimental).
 - Nothing touches the internet. Each hop adds a little delay and Bluetooth is slow, so video is small; audio-only
   streams reach the furthest.
@@ -92,9 +92,9 @@ livestream or call hops from device to device, so the more people around you use
 
 | Platform | Status |
 | --- | --- |
-| iPhone (iOS 17+) | Available: [App Store](https://apps.apple.com/app/id6834136798) ("MeshLive: Live Video & Calls", version 1.0). Tested on an iPhone 12 with Android phones and a Mac. You can also build it yourself. |
+| iPhone (iOS 17+) | Available: [App Store](https://apps.apple.com/app/id6834136798) ("MeshLive: Live Video & Calls", version 1.0): calls, and watching or listening to livestreams; going live comes in a later update. Tested on an iPhone 12 with Android phones and a Mac. You can also build it yourself. |
 | Mac (Apple Silicon, macOS 14+) | Coming soon to the Mac App Store; build it yourself meanwhile. Experimental native app: voice and video calls with an iPhone and with Android phones work in both directions. |
-| Android 10+ | Available: [meshlive-android](https://github.com/MeshLive/meshlive-android) |
+| Android 10+ | Beta: [Google Play](https://play.google.com/store/apps/details?id=io.github.meshlive.app) or [meshlive-android](https://github.com/MeshLive/meshlive-android) |
 | Windows | Beta: [meshlive-windows](https://github.com/MeshLive/meshlive-windows/releases/latest) |
 
 Downloads for every platform and demo videos are on [meshlive.github.io](https://meshlive.github.io).

@@ -9,8 +9,8 @@ protocol is the same as Android's; this page covers what is different on Apple d
   Bluetooth and are end-to-end encrypted.
 - The **content** is encrypted; the fact that a MeshLive device is nearby is not hidden.
 - While the app is ready for calls, its Bluetooth announcement carries a **rotating ID** that changes every 15
-  minutes. Live streams it offers or joins still carry a **stable ID prefix** that a scanner can use to recognise
-  the same device over time.
+  minutes. A live stream it offers (going live comes in a later update) still carries a **stable ID prefix** that a scanner can use to recognise
+  the same device over time; watching a stream uses a throwaway ID made for that watch.
 - Your identity key stays in the Keychain on the device. Delete everything (and the optional triple-tap) erases it, your
   contacts, settings and the list of phones that used hidden identities with yours (kept 30 days, outside backups),
   but cannot reach backups or copies outside the app.
@@ -48,13 +48,13 @@ Anyone with a Bluetooth scanner in range can read what MeshLive broadcasts. They
 
 **What an iPhone broadcasts.** While the app is in the foreground and offering a call, a stream or a viewer request, the iPhone advertises one 128-bit compact-announcement service UUID (magic `0xC8D6`, [addendum A](../Interop/ANDROID_DISCOVERY_ADDENDUM.md)). iOS apps cannot put manufacturer data in an advertisement, so the whole announcement is packed into that UUID. It contains:
 
-- a **stable node-ID prefix** (48 bits, the first 6 bytes of the node ID derived from the phone's identity key). It does not change until the identity is wiped or reset; while it is ready for calls it advertises a rotating ID instead, which changes every 15 minutes (a stream offer or viewer request keeps the stable prefix);
+- a **stable node-ID prefix** (48 bits, the first 6 bytes of the node ID derived from the phone's identity key). It does not change until the identity is wiped or reset; while it is ready for calls it advertises a rotating ID instead, which changes every 15 minutes (a stream offer keeps the stable prefix; a viewer request carries a throwaway ID, below);
 - the kind of announcement (call offer, viewer request or stream offer), the Bluetooth transport it offers (LE GATT or LE CoC), whether it can relay, which video codecs it supports, and the route cost;
 - for a stream offer or viewer request: a route token and a coarse resolution, frame rate and bitrate.
 
 The [protocol notes](dev/protocol.md) also allow an optional local name of up to 8 bytes; the current code advertises only the UUID.
 
-**Why this lets people be tracked.** A stream offer or viewer request carries the stable prefix, so a scanner that records prefixes can link the iPhone's changing Bluetooth addresses to the same phone, across places and days, while it is live or watching. While it is only ready for calls the announcement carries a rotating ID instead (always on since November 2026; it changes every 15 minutes and contacts you allowed can still recognise you). A stream that uses rotating IDs (a default Android phone's) is joined with a request that carries a rotating ID of this device's own instead of the stable prefix; such a stream is not passed on to other devices. Rotating IDs do not make you anonymous.
+**Why this lets people be tracked.** A stream offer carries the stable prefix, so a scanner that records prefixes can link the iPhone's changing Bluetooth addresses to the same phone, across places and days, while it is live. While it is only ready for calls the announcement carries a rotating ID instead (always on since November 2026; it changes every 15 minutes and contacts you allowed can still recognise you). A viewer request does not carry the stable prefix: since November 2026 each watch uses its own throwaway key, so the request carries an ID made from that key (a rotating one for a stream that uses rotating IDs, as a default Android phone's), never this device's identity; this device does not pass such a stream on to other devices. Rotating IDs do not make you anonymous.
 
 **Who learns who you are.** Connections use hidden identities: the signed handshake does not show the phone's key to someone it has not verified. Toward a stranger the app uses a temporary ID; your usual ID goes to verified contacts and, when you call someone or accept their call, to that person. LE connections need no pairing, so any nearby scanner can try to connect, but it learns only the temporary ID.
 
@@ -79,11 +79,11 @@ To reduce your exposure now: close the app or switch Bluetooth off when you do n
   for it, so a phone nearby can see that the device that was advertising a moment ago now advertises something else
   and is in a call that is renewing its connection; the call's own connection already shows that a call is in progress.
   In the background iOS moves the UUID to an Apple-only area (Android phones cannot see it, so no renewal happens).
-- **Wi-Fi Direct calls (Experimental, off).** With Settings > Connection > Join Wi-Fi Direct groups on, during a call with an Android phone that offers it this device joins the other phone's temporary Wi-Fi Direct network. It is visible on that network, and the other phone can reach other apps on this device that accept connections from any network. The iPhone asks before every join and leaves its own Wi-Fi until the call ends; the Mac leaves its Wi-Fi too and asks for Location only to find the network (MeshLive never reads your location). Both switches are off by default.
+- **Wi-Fi Direct calls (Experimental, off; hidden in the App Store version, shown only by a DEBUG build started with `-wifiWire YES`).** With Settings > Advanced > Connection > Join Wi-Fi Direct groups on, during a call with an Android phone that offers it this device joins the other phone's temporary Wi-Fi Direct network. It is visible on that network, and the other phone can reach other apps on this device that accept connections from any network. The iPhone asks before every join and leaves its own Wi-Fi until the call ends; the Mac leaves its Wi-Fi too and asks for Location only to find the network (MeshLive never reads your location). Both switches are off by default.
 
 ## Audio-only live streams
 
-Go live > Audio only. A radio broadcast is encrypted between devices like a video stream, but it is for anyone: every
+Go live > Audio only (going live comes in a later update; the App Store version only listens). A radio broadcast is encrypted between devices like a video stream, but it is for anyone: every
 device that completes the handshake can listen, and a device that passes the stream on hears it too.
 
 - **Who learns what.** A listener (and a relay) learns the broadcaster's long-term identity key, because streams do

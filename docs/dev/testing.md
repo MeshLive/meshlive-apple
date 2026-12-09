@@ -61,12 +61,12 @@ ordinary ready status line in fixtures (and hides the Mac preview footer); the s
 
 ## Physical checks (when an iPhone and Android phones are available)
 
-Use a signed build on the iPhone and the current Android build. For directions marked "flag", Android needs `test_ios_compact_discovery` (Advanced › "Experimental: find iPhones"). Record transports, models, OS versions, and each direction separately. Keep both apps in the foreground. Start with 30-60 s runs.
+Use a signed build on the iPhone and the current Android build. For directions marked "flag", Android needs Find iPhones (on by default since 2026-10-17; DEBUG `test_ios_compact_discovery`). Record transports, models, OS versions, and each direction separately. Keep both apps in the foreground. Start with 30-60 s runs.
 
-1. **iPhone calls Android, GATT then CoC (no flag needed).** Android: allow calls on GATT. iPhone: the Android phone appears under Calls > Nearby; place a voice call, then a video call. Check: Ringing, Accept, audio both ways; mute and hold Mute to talk change the Android "muted" indicator; video both ways with VP9; hang-up from each side. Repeat with Android on CoC. GATT voice and video from the iPhone side are measured (above).
+1. **iPhone calls Android, GATT then CoC (no flag needed).** Android: allow calls on GATT. iPhone: the Android phone appears under Calls > Nearby; place a voice call, then a video call. Check: Ringing, Accept, audio both ways; mute and hold Mute to talk change the Android "muted" indicator; video both ways (hardware HEVC or H.264 when the call codec choice picks it, else VP9); hang-up from each side. Repeat with Android on CoC. GATT voice and video from the iPhone side are measured (above).
 2. **Android calls iPhone (flag).** The iPhone must appear in Android's call list (compact UUID). Accept as voice, then as video. Check the incoming voice offer (Invite + Camera off) and decline/busy.
 3. **iPhone watches Android (flag on the source).** Android goes live. The iPhone lists it under Watch; open it. The Android source must connect to the iPhone viewer request. Check video, audio, pause/resume and end (terminal ack).
-4. **Android watches iPhone (flag on the viewer).** iPhone › Go live; Android viewers connect as centrals. Check that the keyframe on join and audio play on Android.
+4. **Android watches iPhone (flag on the viewer).** iPhone › Go live (a DEBUG build started with `-appleSourceRoles YES`; a release build only watches); Android viewers connect as centrals. Check that the keyframe on join and audio play on Android.
 5. **Verification.** Compare the call safety code on both screens and mark verified on both; scan each other's QR after a call; confirm the verified badge.
 6. **Emergency wipe.** Triple-tap the status line on Home. Confirm the ID changes on next launch and Android shows a new (unverified) ID.
 7. **Lifecycle.** Background the iPhone during a call (ends cleanly; Android sees hang-up/link loss), Bluetooth off/on, out of range.
@@ -290,7 +290,7 @@ verification with the existing five entitlements, and the iPhone simulator build
 
 ### Hardware results (Release app, Mac with Android phones over GATT)
 
-These are short manual checks on one Mac, not a scored test suite.
+These are short manual checks on one Mac (2026-10-24 to 10-26), not a scored test suite. Later checks of the Mac and the iPhone are in [devices](../devices.md).
 
 - **Discovery and voice:** with Android compatibility on, the Mac listed nearby Android offers. Outgoing GATT voice
   calls to two Android phones and an incoming voice call from a phone connected, ringing about 2.3 s after setup

@@ -16,7 +16,7 @@ enum ReleaseGates {
     static var linkRenewal: Bool { LabSwitch.read("appleLinkRenewal", shipped: false) }
     /// D1 viewer join keys (Design SI phase 1, viewer side): each watch session presents a throwaway key, never this
     /// device's identity. On since 2026-11-12: L5 on the Mac with an M31 and an A15s source (a fresh key per watch,
-    /// the source authenticated the throwaway key) and the M31 snoop found no real key of the Mac on the air. DEBUG
-    /// control arm `-appleStreamJoinKeys NO`.
+    /// the source authenticated the throwaway key). The on-air check (an Android snoop showing no real key) is still
+    /// UNMEASURED: the M31 capture held truncated payloads only. DEBUG control arm `-appleStreamJoinKeys NO`.
     static var streamJoinKeys: Bool { LabSwitch.read("appleStreamJoinKeys", shipped: true) }
 }

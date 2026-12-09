@@ -26,10 +26,10 @@ To update a build of your own, pull the latest source and build again. Your iden
 
 ## Features
 
-- **Live video broadcast.** Stream your camera (VP9 video, mono Opus audio) to nearby devices. Pause, resume and stop
+- **Live video broadcast** (in a later update: this version watches and listens). Stream your camera (VP9 video, mono Opus audio) to nearby devices. Pause, resume and stop
   with authenticated state. Manual video settings choose the resolution, frame rate and bitrate; the app shows what you
-  asked for and what is sent, and never changes your choice silently. iPhones and Macs encode VP9 in software and play
-  VP9, and AV1 on devices with a hardware AV1 decoder.
+  asked for and what is sent, and never changes your choice silently. iPhones and Macs encode live video as VP9 in software; they play
+  VP9, H.264 and HEVC, and AV1 on devices with a hardware AV1 decoder.
 - **Relay chains.** A viewer can pass the stream on to one more device ("Relay video for others": experimental and off
   on iPhone and Mac until it has been tested on devices, and its row is hidden in this build; it pauses itself below
   20 % battery when not charging and in Low Power Mode). Each device talks only to the device it receives from and the
@@ -38,7 +38,7 @@ To update a build of your own, pull the latest source and build again. Your iden
 - **Private calls.** Voice or video calls between two devices, started from the list of people nearby or from
   Contacts. Both directions are independent; Mute, Camera and Flip only affect your own side. When the other person's
   picture has a very different shape from your screen, the whole picture is shown with black bars; double-tap their
-  video to switch for that call.
+  video to switch for that call. Video calls use hardware HEVC or H.264 video when both devices support it.
 - **Two Bluetooth transports.** LE GATT (the default, needs no pairing) and LE L2CAP CoC (experimental). Discovery is
   always Bluetooth LE. iPhones and Macs cannot use Bluetooth Classic.
 - **Authenticated and encrypted.** Every device has its own signing key. Links use signed handshakes and ordered
@@ -51,17 +51,17 @@ To update a build of your own, pull the latest source and build again. Your iden
 - **Names and titles.** An optional name (Settings > Your name) and an optional stream title on Go live. Your name is
   never broadcast: it goes, encrypted, only to the people "Who sees my name" allows. A stream title is public:
   everyone nearby can read it.
-- **Audio-only live (radio).** Go live with sound only: announcements, an event, a neighbourhood channel. It uses a
-  fraction of the Bluetooth capacity of video, reaches more devices, and keeps playing with the screen off. Choose it
-  from Go live.
+- **Audio-only live (radio).** Sound only: announcements, an event, a neighbourhood channel. It uses a fraction of
+  the Bluetooth capacity of video, reaches more devices, and keeps playing with the screen off. This version listens;
+  going live with sound only comes in a later update.
 - **Privacy by default.** Rotating Bluetooth IDs, hidden identities in the call handshake and a temporary identity
   toward people you have not verified are always on.
 - **Delete everything.** Delete the app's keys and data from inside the app (type DELETE to confirm; an optional
   triple-tap gesture).
 - **No tracking.** No account, no ads, no analytics, no internet connection for media.
 
-Not on iPhone and Mac yet: moving a call to a new Bluetooth link, hardware video encoding, store-and-forward messages,
-and going live or passing a stream on with changing IDs. Sharing the app with a nearby phone is not possible on iPhone and Mac.
+Not on iPhone and Mac yet: going live and passing a stream on (in a later update), moving a call to a new Bluetooth
+link and store-and-forward messages. Sharing the app with a nearby phone is not possible on iPhone and Mac.
 
 ## Use the app
 
@@ -80,7 +80,7 @@ The app has four tabs (on the Mac, a sidebar): **Live**, **Calls**, **Contacts**
   can start again once it has cooled down. You can still make and answer calls; they start as voice calls. With Manual video settings on, a call over Bluetooth LE starts at no more
   than 180 kbps (GATT) or 200 kbps (L2CAP); Settings > Advanced > Connection shows what the next call will send. In a
   call, double-tap the other person's video to switch between filling the screen and showing the whole picture.
-- **Live:** streams from people nearby. **Go live** shares your camera and microphone, or audio only, with everyone
+- **Live:** streams from people nearby; tap one to watch or listen. **Go live** (in a later update) shares your camera and microphone, or audio only, with everyone
   around you. Calls and broadcasts have one row of round buttons with the red End in the middle. A call: Mute, Camera,
   End, Flip, Speaker (Flip works once the camera is on; with headphones or a Bluetooth headset, Speaker opens the list of
   where the sound can play). A video live: Mute (your sound stops, the video goes on), Camera (your picture stops, the
@@ -159,8 +159,8 @@ defaults: rotating nearby IDs, hidden identities and a temporary ID toward peopl
   a Mac and an Android phone worked in November 2026. An Android phone with default settings may not appear under
   Nearby on an iPhone or Mac until you are contacts: add each other in Contacts > Add contact (scan each other's
   codes), then call from Contacts. The Android phone can always call you.
-- Live streams and radio from a default Android phone use changing IDs. An iPhone or Mac joins them with a changing ID
-  of its own, so joining does not show the device's fixed ID; it cannot yet pass such a stream on to another device.
+- Live streams and radio from a default Android phone use changing IDs. An iPhone or Mac joins them with a throwaway key and ID
+  made for that watch, so joining does not show the device's fixed ID; it cannot yet pass such a stream on to another device.
   Joining one has not been tried on an iPhone or Mac yet.
 
 Please report what happens (see below).
